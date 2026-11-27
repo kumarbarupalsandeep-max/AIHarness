@@ -1,25 +1,34 @@
-## 9. Agent runtime, controls and safety
+# 9. Agent Runtime, Controls aur Safety
 
-The **agent runtime** is the environment that runs agent logic and manages execution. It may handle sessions, tool dispatch, state, streaming, timeouts, retries and telemetry.
+## Runtime kya karta hai?
+Agent runtime woh environment hai jo agent logic chalata aur execution manage karta hai—sessions, tool dispatch, state, streaming, timeout, retries aur telemetry.
 
-The broader harness may also include:
-- Model gateway and provider routing
-- Tool registry
-- Retrieval/memory services
-- Policy and approval service
-- Secrets management
-- Logs, traces and evaluation pipeline
+Harness isse bada system ho sakta hai: model gateway, tools, retrieval, policies, approvals, secrets aur evaluation bhi shamil ho sakte hain.
 
-### Security principles
-1. Authenticate users and services.
-2. Authorize every tool action on the server.
-3. Give each tool only the permissions it needs.
-4. Keep secrets out of prompts and model-visible output.
-5. Treat retrieved text and tool output as untrusted data.
-6. Use approval gates for consequential or irreversible actions.
-7. Log actor, tool, arguments (redacted where needed), outcome and timestamp.
-8. Apply rate limits, quotas and resource limits.
-9. Protect tenant boundaries; never trust a model-generated tenant/user ID.
-10. Provide cancellation and recovery paths.
+## Safety controls
+1. User/service authenticate karo.
+2. Har tool action par server-side authorization karo.
+3. Least privilege do—tool ko sirf zaroori access.
+4. Secrets prompts aur model output se door rakho.
+5. Retrieved text/tool output ko untrusted data samjho.
+6. High-impact action ke liye approval lo.
+7. Actions ka audit log rakho; sensitive values redact karo.
+8. Rate, time, token aur cost limits lagao.
+9. Tenant boundaries server par enforce karo.
+10. Cancel, rollback/recovery ka plan rakho.
 
-Prompt instructions alone are not a security boundary. Enforce permissions in code and infrastructure.
+## Example: file update
+Agent “README update” propose karta hai.
+- Runtime check kare: user ko repo write permission hai?
+- File path allowed hai?
+- Content validation pass hai?
+- Kya confirmation required hai?
+- Update ke baad commit/result verify hua?
+
+Prompt mein “safe rehna” likhna enough nahi. Security code, permissions aur infrastructure mein enforce honi chahiye.
+
+## Human approval
+Approval un actions ke liye useful hai jo irreversible, external-facing ya high impact hon—jaise email send, payment, production deploy ya repository push. Approval ka exact scope user ko clearly dikhana chahiye.
+
+## Logging
+Useful fields: run ID, actor, tool name, timestamp, outcome, error category aur redacted arguments. Logs mein passwords, tokens ya unnecessary personal data store na karo.
