@@ -1,15 +1,22 @@
-## 12. Glossary
+# 12. Glossary — Easy Hinglish
 
-- **Agent:** goal-oriented application using a model to make workflow decisions.
-- **Agent loop:** repeated observe/decide/act/check cycle.
-- **Context:** information supplied to a model for a request.
-- **Function calling/tool calling:** structured proposal to invoke an external function.
-- **Grounding:** connecting an answer to retrieved or authoritative data.
-- **Inference:** running a trained model to produce output.
-- **LLM:** large language model.
-- **Memory:** application-managed information stored/retrieved for future use.
-- **Orchestration:** coordinating steps, tools or agents.
-- **Runtime:** environment that executes agent logic and manages its lifecycle.
-- **State:** durable representation of a run’s progress and results.
-
----
+- **AI Agent:** Model ka use karke goal ke liye steps choose karne wala application/workflow.
+- **AI Harness:** Model ko context, tools, runtime aur controls ke saath application mein chalane wali surrounding system.
+- **Agent loop:** Observe → decide → act → result check ka repeat cycle.
+- **Context:** Current request mein model ko di gayi relevant information.
+- **Function/tool calling:** Model ka structured format mein external function chalane ka proposal.
+- **Grounding:** Answer ko trusted/retrieved data ya evidence se jodna.
+- **Inference:** Trained model ko run karke output banana.
+- **LLM:** Large Language Model; language tasks ke liye trained model.
+- **Memory:** Application-managed information jo future task mein retrieve ho sakti hai.
+- **Orchestration:** Steps, tools ya agents ko coordinate karna.
+- **Runtime:** Agent logic aur tool execution manage karne wala environment.
+- **State:** Task/run ki saved progress aur results.
+- **Token:** Text ka model-processed unit; word ke barabar hona zaroori nahi.
+- **Tool:** Agent ko diya gaya defined function/API/capability.
+- **Authorization:** Check karna ki authenticated user ko requested action ki permission hai ya nahi.
+- **Least privilege:** Har component ko sirf utna access dena jitna uske kaam ke liye zaroori hai.
+- **Evaluation:** Defined tests/metrics se system quality aur safety measure karna.
+- **Replanning:** Naye result/error ke baad plan revise karna.
+- **Idempotency:** Same request repeat hone par unintended duplicate effect na hona.
+- **Observability:** Logs, metrics aur traces se system ka behavior samajh pana.
