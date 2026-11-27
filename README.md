@@ -4,22 +4,21 @@
 **Owner / Content Creator:** Sandeep Barupal  
 **Copyright:** © 2026 Sandeep Barupal. All rights reserved, except as stated below.  
 **Language:** Easy Hinglish  
-**Purpose:** Educational research and architecture planning.
+**Purpose:** Concepts ko easy language, detailed explanation aur practical examples ke saath samajhna.
 
-Har topic ki detailed file alag rakhi gayi hai. Topic files ke links:
+## Topic-wise files
+1. [AI Harness: meaning, kaam aur example](topics/01-ai-harness.md)
+2. [AI Model, LLM aur AI Agent](topics/02-ai-model-llm-agent.md)
+3. [LLM Internals: tokens, Transformer, training aur inference](topics/03-llm-internals.md)
+4. [Agent Architecture aur Planning](topics/04-agent-architecture-planning.md)
+5. [Agent Memory aur Context](topics/05-agent-memory-context.md)
+6. [Tools, APIs aur Function Calling](topics/06-tools-apis-function-calling.md)
+7. [Agent Loop, State aur Execution Lifecycle](topics/07-agent-loop-state-lifecycle.md)
+8. [Single-Agent vs Multi-Agent](topics/08-single-vs-multi-agent.md)
+9. [Agent Runtime, Controls aur Safety](topics/09-agent-runtime-controls-safety.md)
+10. [Shared WebApp Agent Architecture](topics/10-shared-webapp-agent-architecture.md)
+11. [Reliability Checklist aur Evaluation](topics/11-reliability-evaluation.md)
+12. [Glossary — Easy Hinglish](topics/12-glossary.md)
+13. [References](topics/13-references.md)
 
-- [ai harness](topics/01-ai-harness.md)
-- [ai model llm agent](topics/02-ai-model-llm-agent.md)
-- [llm internals](topics/03-llm-internals.md)
-- [agent architecture planning](topics/04-agent-architecture-planning.md)
-- [agent memory context](topics/05-agent-memory-context.md)
-- [tools apis function calling](topics/06-tools-apis-function-calling.md)
-- [agent loop state lifecycle](topics/07-agent-loop-state-lifecycle.md)
-- [single vs multi agent](topics/08-single-vs-multi-agent.md)
-- [agent runtime controls safety](topics/09-agent-runtime-controls-safety.md)
-- [shared webapp agent architecture](topics/10-shared-webapp-agent-architecture.md)
-- [reliability evaluation](topics/11-reliability-evaluation.md)
-- [glossary](topics/12-glossary.md)
-- [references](topics/13-references.md)
-
-> Agent terminology varies across frameworks. This guide presents common engineering patterns, not one universal standard. Verify vendor-specific APIs and versions before implementation.
+> Note: Agent terminology frameworks ke hisaab se vary kar sakti hai. Yeh notes common engineering patterns samjhate hain; implementation se pehle vendor documentation aur versions verify karein.
