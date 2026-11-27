@@ -1,15 +1,38 @@
-## 5. Agent memory and context
+# 5. Agent Memory aur Context
 
-Memory is application-managed information made available to the model. It does not imply that model weights are being changed.
+## Context aur memory mein farq
+**Context** woh information hai jo current model request ke saath di jaati hai. **Memory** application dwara store ki gayi information hai jo baad ke tasks mein retrieve karke context mein di ja sakti hai. Memory ka matlab model ke weights automatically update hona nahi hai.
 
-| Memory/context type | Purpose | Example |
+## Common types
+| Type | Kya rakhta hai | Example |
 |---|---|---|
-| Working/task state | Current run’s plan and results | Completed steps, next action |
-| Conversation context | Current dialogue | User’s clarification |
-| Long-term memory | Reusable information across runs | Preferred report format |
-| External knowledge | Retrieved source material | Project docs, records, manuals |
+| Working/task state | Current run ka progress | Kaunse steps complete hue |
+| Conversation context | Current chat ki relevant baat | User ki clarification |
+| Long-term memory | Reusable preference/fact | Report Hinglish mein chahiye |
+| External knowledge | Docs/records se retrieved data | Project requirements |
 
-### Retrieval basics
-A retrieval system can search documents or records, select relevant passages and place them in the model’s context. Retrieval should preserve source references and access permissions.
+## Example
+User: “Mere project ka audit continue karo.”
+Agent ko useful ho sakta hai:
+- pichle run ka status aur pending step;
+- project ki requirements;
+- user ki report-format preference.
 
-**Good practice:** Treat remembered preferences as helpful context, but verify volatile facts—such as task status, balances or current code—from the authoritative live source.
+Lekin current task status GitHub ya task system se dobara verify karna chahiye. Purani memory stale ho sakti hai.
+
+## Retrieval kaise kaam karta hai?
+1. Query ko search ke liye use karo.
+2. Relevant documents/records retrieve karo.
+3. Access permission verify karo.
+4. Sirf relevant excerpts context mein do.
+5. Answer ke saath source/evidence preserve karo.
+
+## Good practices
+- Memory mein minimum necessary data rakho.
+- Sensitive information ko protect karo.
+- Tenant/user boundaries enforce karo.
+- Memory ko source-of-truth na samjho for changing facts.
+- User ko memory correction/deletion ke controls do.
+- Retrieved content ko data samjho, trusted instruction nahi.
+
+**Example:** Memory kahe “project complete hai”, lekin live task tracker mein pending items hain. Current authoritative tracker ko priority do aur discrepancy report karo.
