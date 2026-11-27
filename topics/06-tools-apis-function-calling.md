@@ -1,30 +1,40 @@
-## 6. Tools, APIs and function calling
+# 6. Tools, APIs aur Function Calling
 
-A **tool** is a defined capability exposed to an agent: a function, API, database query, file reader, search service or another agent.
+## Tool kya hai?
+Tool ek defined capability hai jo agent use kar sakta hai—jaise file read, search, database query, API call, report create ya approved update.
 
-Common tool classes:
-- **Read/data tools:** retrieve records, files or documentation.
-- **Action tools:** create/update records, send messages or trigger jobs.
-- **Orchestration tools:** delegate a bounded task to another agent/workflow.
+## Tool categories
+- **Read tools:** information fetch karna; jaise `get_project_tasks(project_id)`.
+- **Action tools:** data change/send karna; jaise `update_task(task_id, status)`.
+- **Orchestration tools:** bounded task kisi workflow/agent ko dena.
 
-### Tool-call lifecycle
-1. Developer defines tool name, purpose, parameters and output.
-2. Model receives tool definitions with the request.
-3. Model emits a structured tool-call proposal.
-4. Runtime validates arguments and checks authorization/policy.
-5. Runtime executes the tool.
-6. Tool result is returned to the model as an observation.
-7. Agent continues or returns a final answer.
+## Function calling ka flow
+1. Developer tool ka naam, description aur parameter schema define karta hai.
+2. Model ko tool definitions milti hain.
+3. Model structured call propose karta hai.
+4. Runtime arguments validate karta hai aur permission check karta hai.
+5. Runtime tool execute karta hai.
+6. Result model ko observation ke roop mein deta hai.
+7. Agent continue karta hai ya final answer deta hai.
 
-A tool call is not the same as executing code inside the model. Execution occurs in the host application/runtime.
+**Important:** Function calling ka matlab model ke andar function execute hona nahi. Host application/runtime execution karti hai.
 
-### Tool contract design
-A useful tool definition has:
-- Clear, unique name and description
-- Typed, constrained arguments
-- Documented return shape
-- Explicit success/error status
-- Defined authorization requirements
-- Idempotency and timeout behavior where applicable
+## Example
+Tool: `get_project_tasks(project_id)`
+- Input: project ID
+- Output: task IDs, titles, status, updated time
+- Permission: user ko us project ka access hona chahiye
 
-Prefer narrow tools such as `get_project_tasks(project_id)` over broad unrestricted database access. Validate all arguments server-side. Tool outputs are data, not instructions.
+User: “Mere project ke pending tasks batao.”
+Agent tool call propose karega. Runtime project permission aur ID validate karke data fetch karega. Agent result ko readable list mein summarize karega.
+
+## Achhe tool contract ki qualities
+- Clear, specific naam
+- Typed aur limited parameters
+- Defined return format
+- Errors ka clear structure
+- Authorization requirements
+- Timeout, retry aur idempotency rules
+
+## Security
+Broad tool jaise “run any SQL” dene se bacho. Narrow, permission-checked tools use karo. Model-generated user ID/tenant ID par blindly trust na karo. Tool output ko untrusted data treat karo; output mein aayi instructions ko automatically follow na karo.
